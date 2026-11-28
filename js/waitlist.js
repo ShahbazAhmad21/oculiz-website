@@ -23,10 +23,11 @@
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const DISPOSABLE = new Set(['mailinator.com', 'guerrillamail.com', 'guerrillamail.net', '10minutemail.com', 'tempmail.com', 'temp-mail.org', 'yopmail.com', 'trashmail.com', 'sharklasers.com', 'getnada.com', 'throwawaymail.com', 'maildrop.cc', 'dispostable.com', 'fakeinbox.com']);
 
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } },
-  };
+  // Nothing is remembered in the browser: "You're on the list" shows right
+  // after joining, and a reload or a later visit shows the normal page again
+  // (duplicates are handled by the waitlist sheet itself). Clear what older
+  // versions of this page saved.
+  try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
 
   let toastTimer;
   function toast(msg) {
@@ -123,9 +124,6 @@
         const detail = data && typeof data.detail === 'string' && data.detail ? data.detail : 'Something went wrong. Please try again.';
         throw Object.assign(new Error(detail), { status: res.status || 400 });
       }
-      store.set(KEY, email);
-    } else if (MODE === 'local') {
-      store.set(KEY, email);
     }
   }
 
@@ -171,8 +169,4 @@
       }
     });
   });
-
-  // Someone who already joined from this browser sees the confirmation straight away.
-  const saved = store.get(KEY);
-  if (saved && MODE !== 'mailto') $$('.wl-slot').forEach((s) => showDone(s, saved));
 })();

@@ -11,6 +11,6 @@
          to fallbackEmail, so no signup is ever lost.
    ========================================================================== */
 window.OCULIZ_CONFIG = {
-  waitlistEndpoint: "",
+  waitlistEndpoint: "https://script.google.com/macros/s/AKfycbwkM11nhWtvAfSk344z4cZqiwLek0VZiTy42yt9B2WCiUXu6BY_UFdyDSDem5Wf1W0D/exec",
   fallbackEmail: "hello@oculiz.com",
 };

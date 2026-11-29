@@ -28,7 +28,8 @@
       <li>Oculiz runs on your computer. Your screen, voice and files are processed there and are not sent to us.</li>
       <li>When you ask an AI something, your question (and a screenshot, only when the question needs one) goes to the AI service that answers it.</li>
       <li>The built-in Oculiz AI works without an account: your PC gets an anonymous pass, and we only count how many asks it has used.</li>
-      <li>If you sign in, we also keep your name and email. That's all.</li>
+      <li>If you create an account, we keep your name, email and the profile you give us (what to call you, date of birth, how you'll use Oculiz). Your password is scrambled on your PC before it's sent.</li>
+      <li>Your Library (files you share and things Oculiz makes) and your Activity log stay on your PC.</li>
       <li>Connected apps (Gmail, Slack, …) are handled by Composio; Oculiz never sees your app passwords and asks before it sends or changes anything.</li>
       <li>We don't sell your data and don't show ads. Email <a href="mailto:hello@oculiz.com">hello@oculiz.com</a> to see or delete what we hold.</li>
     </ul>
@@ -55,11 +56,18 @@
       and sent only to that AI provider.</li>
     <li><strong>Settings, conversations and background jobs</strong> are saved on your computer.</li>
   </ul>
+  <h3>Your Library and Activity log</h3>
+  <p>Files you attach or paste, and the images, slides and websites Oculiz makes for you, are saved in your Library on your
+    computer. Oculiz also keeps an Activity log on your computer: the time of each question, its text, the names of files sent
+    with it and which AI answered. You can delete Library items and clear the Activity log in the app at any time. Neither is
+    uploaded to us.</p>
   <h3>When an AI answers you</h3>
   <p>Your question, recent conversation and, when needed, a screenshot are sent to the AI service that answers: the provider
     you connected with your own key (for example OpenAI, Anthropic, Google, OpenRouter), or, if you use the free Oculiz AI,
     through the Oculiz server to our AI providers (Cloudflare Workers AI, or OpenRouter and the model it routes to). Those providers process the request
-    under their own privacy policies. We do not store the content of your questions or screenshots on our server.</p>
+    under their own privacy policies. The same goes for the studios: an image prompt is sent to Cloudflare's image model, and
+    slide or website briefs to the AI that writes them. We do not store the content of your questions, screenshots or
+    creations on our server.</p>
 
   <h2>3. Your Oculiz account</h2>
   <h3>Without signing in</h3>
@@ -76,6 +84,21 @@
   <p>Oculiz's use of information received from Google APIs adheres to the
     <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
     including the Limited Use requirements.</p>
+
+  <h3>Signing up with email and password</h3>
+  <p>If you create an account with email and password, we store your email, your name, a one-way verifier of your password and
+    a one-way hash of your recovery code. Your password is first scrambled on your computer (scrypt) and then hashed again on our
+    server, so we never receive or store your actual password. To limit abuse we count failed sign-in attempts per email and
+    per network (using a one-way hash of the internet address).</p>
+  <h3>Your profile</h3>
+  <p>During setup you can tell us your name, what Oculiz should call you, your date of birth, whether you'll use Oculiz mostly
+    for personal, work or study, your interests and your role. We store this with your account so it follows you to other
+    computers, and keep a copy on your computer so the app can greet you by name. Your date of birth is used only to confirm
+    you are 13 or older and to say happy birthday; it is never shared or used for advertising. You can change your profile in
+    Settings → Account at any time.</p>
+  <h3>Credits</h3>
+  <p>We count the Oculiz credits each account uses (per day or per month), so we can apply your plan's allowance. These are
+    numbers only, not the content of what you asked.</p>
 
   <h2>4. Connected apps</h2>
   <p>If you connect apps such as Gmail, Google Calendar, Slack, Notion or GitHub, you sign in to those apps on a page run by
@@ -105,8 +128,9 @@
 
   <h2>7. How long we keep it</h2>
   <p>Account information is kept while you have an account. Usage counters are kept for up to 13 months. Waitlist entries are
-    kept until early access is complete or you ask us to remove them. When you ask us to delete your account, we delete it
-    and your usage records within 30 days.</p>
+    kept until early access is complete or you ask us to remove them. You can delete your account yourself in Settings →
+    Account: your account, profile, sign-in data and usage records are deleted from our server straight away, and your app
+    connections are revoked. If you ask us by email instead, we do it within 30 days.</p>
 
   <h2>8. Your choices and rights</h2>
   <ul>

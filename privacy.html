@@ -58,7 +58,7 @@
   <h3>When an AI answers you</h3>
   <p>Your question, recent conversation and, when needed, a screenshot are sent to the AI service that answers: the provider
     you connected with your own key (for example OpenAI, Anthropic, Google, OpenRouter), or, if you use the free Oculiz AI,
-    through the Oculiz server to our AI provider (OpenRouter and the model it routes to). Those providers process the request
+    through the Oculiz server to our AI providers (Cloudflare Workers AI, or OpenRouter and the model it routes to). Those providers process the request
     under their own privacy policies. We do not store the content of your questions or screenshots on our server.</p>
 
   <h2>3. Your Oculiz account</h2>
@@ -87,7 +87,8 @@
 
   <h2>5. Where data is stored and who processes it</h2>
   <ul>
-    <li><strong>Cloudflare</strong>: hosts the Oculiz server and its database (account and usage records).</li>
+    <li><strong>Cloudflare</strong>: hosts the Oculiz server and its database (account and usage records), and runs some of
+      the models that answer free Oculiz AI questions (Workers AI).</li>
     <li><strong>Google</strong>: sign-in, and the waitlist spreadsheet.</li>
     <li><strong>OpenRouter</strong> and the AI model providers it routes to: answer free Oculiz AI questions.</li>
     <li><strong>Composio</strong>: connected-app sign-ins and actions.</li>

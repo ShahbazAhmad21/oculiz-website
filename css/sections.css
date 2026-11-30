@@ -3,14 +3,14 @@
    ========================================================================== */
 
 /* ---------- Waitlist form (shared by hero + final CTA) ---------- */
-.wl-form { position: relative; display: grid; gap: 14px; max-width: 640px; margin-top: 36px; }
+.wl-form { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 640px; margin-top: 36px; }
 .wl-row {
   display: flex; align-items: center; gap: 6px; padding: 7px;
   border-radius: 999px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--line-strong);
   backdrop-filter: blur(16px); transition: border-color 0.3s, box-shadow 0.3s;
 }
 .wl-row:focus-within { border-color: var(--line-accent); box-shadow: 0 0 0 6px rgba(31, 227, 161, 0.08); }
-.wl-row input { flex: 1; min-width: 0; height: 46px; background: transparent; border: 0; outline: 0; padding: 0 18px; font-size: 16px; color: inherit; }
+.wl-row input { flex: 1; min-width: 0; width: 0; height: 46px; background: transparent; border: 0; outline: 0; padding: 0 18px; font-size: 16px; color: inherit; }
 .wl-row .wl-name { flex: 0.75; }
 .wl-row input::placeholder { color: var(--muted-2); }
 .wl-sep { flex: none; width: 1px; height: 26px; background: var(--line-strong); }
@@ -333,7 +333,7 @@
   /* Phones: name, email, then the platform choice, then the button. */
   .wl-form { gap: 10px; }
   .wl-row { display: contents; }
-  .wl-row input, .wl-row .wl-name { flex: none; height: 52px; padding: 0 18px; border-radius: 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-strong); transition: border-color 0.2s, box-shadow 0.2s; }
+  .wl-row input, .wl-row .wl-name { flex: none; width: 100%; height: 52px; padding: 0 18px; border-radius: 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-strong); transition: border-color 0.2s, box-shadow 0.2s; }
   .wl-row input:focus { border-color: var(--line-accent); box-shadow: 0 0 0 4px rgba(31, 227, 161, 0.08); }
   .wl-row .wl-name { order: 1; }
   .wl-row .wl-email { order: 2; }

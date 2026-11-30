@@ -72,3 +72,4 @@
   .gd-grid { grid-template-columns: 1fr; }
   .gd-card { min-height: 400px; }
 }
+.wl-done i { font-style: normal; color: var(--text, #eef4f1); }

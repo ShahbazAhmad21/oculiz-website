@@ -96,10 +96,26 @@
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; }
   }
 
-  async function submitEmail(email, source, honeypot) {
+  /* ---------- Name and platform ---------- */
+  const OS_LABEL = { windows: 'Windows', mac: 'Mac', both: 'Windows and Mac' };
+  function cleanName(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+  function nameProblem(name) {
+    if (!name) return 'Tell us your name so we know who to invite.';
+    if (name.length > 80 || /https?:|www\.|@/i.test(name)) return 'Please enter just your name.';
+    return '';
+  }
+  function chosenOs(form) {
+    const r = $('input[name="os"]:checked', form);
+    return r ? r.value : '';
+  }
+  // Start with the platform they're browsing on (they can change it).
+  const GUESS = /Windows/.test(UA) ? 'windows' : /Mac OS X|Macintosh/.test(UA) && !/iPhone|iPad/.test(UA) ? 'mac' : '';
+  if (GUESS) $$('.wl-form input[name="os"][value="' + GUESS + '"]').forEach((r) => { r.checked = true; });
+
+  async function submitEmail(email, source, honeypot, name, os) {
     if (MODE === 'remote') {
       const payload = {
-        email, source, website: honeypot || '',
+        email, name, os, source, website: honeypot || '',
         location: { timezone: timeZone() }, platform: PLATFORM, device: DEVICE,
         referrer: REFERRER, campaign: CAMPAIGN,
       };
@@ -114,15 +130,18 @@
     }
   }
 
-  function showDone(slot, email) {
+  function showDone(slot, email, name, os) {
     const form = $('form', slot), micro = $('.micro', slot);
     if (form) form.remove();
     if (micro) micro.remove();
     if ($('.wl-done', slot)) return;
     slot.insertAdjacentHTML('afterbegin',
       '<div class="wl-done" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>' +
-      '<div><b>You’re on the list.</b><span>We’ll email <em></em> when it’s your turn.</span></div></div>');
+      '<div><b></b><span>We’ll email <em></em> when Oculiz for <i></i> is ready for you.</span></div></div>');
+    const first = (name || '').split(' ')[0];
+    $('.wl-done b', slot).textContent = first ? `You’re on the list, ${first}.` : 'You’re on the list.';
     $('.wl-done em', slot).textContent = email;
+    $('.wl-done i', slot).textContent = OS_LABEL[os] || 'your computer';
   }
 
   function showError(form, text) {
@@ -134,21 +153,27 @@
     const form = $('form', slot); if (!form) return;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const input = $('input[type="email"]', form), email = input.value.trim(), problem = validate(email);
+      const nameInput = $('input[name="name"]', form), name = cleanName(nameInput ? nameInput.value : '');
+      const input = $('input[type="email"]', form), email = input.value.trim();
+      const os = chosenOs(form);
+      const np = nameProblem(name);
+      if (np) { showError(form, np); nameInput.focus(); return; }
+      const problem = validate(email);
       if (problem) { showError(form, problem); input.focus(); return; }
+      if (!os) { showError(form, 'Choose Windows, Mac or Both.'); const r = $('input[name="os"]', form); if (r) r.focus(); return; }
       form.classList.remove('is-error'); $('.wl-msg', form).textContent = '';
 
       if (MODE === 'mailto') {
-        location.href = `mailto:${cfg.fallbackEmail || ''}?subject=${encodeURIComponent('Oculiz waitlist')}&body=${encodeURIComponent('Please add me to the Oculiz waitlist: ' + email)}`;
+        location.href = `mailto:${cfg.fallbackEmail || ''}?subject=${encodeURIComponent('Oculiz waitlist')}&body=${encodeURIComponent(`Please add me to the Oculiz waitlist.\nName: ${name}\nEmail: ${email}\nFor: ${OS_LABEL[os]}`)}`;
         toast('Opening your email app to confirm your spot…');
         return;
       }
       form.classList.add('is-busy');
       try {
         const trap = $('input[name="website"]', form);
-        await submitEmail(email, slot.dataset.slot || '', trap ? trap.value : '');
+        await submitEmail(email, slot.dataset.slot || '', trap ? trap.value : '', name, os);
         // both forms (hero and bottom) switch to the confirmation
-        $$('.wl-slot').forEach((s) => showDone(s, email));
+        $$('.wl-slot').forEach((s) => showDone(s, email, name, os));
         toast('You’re on the list');
       } catch (err) {
         form.classList.remove('is-busy');

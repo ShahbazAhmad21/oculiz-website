@@ -3,17 +3,38 @@
    ========================================================================== */
 
 /* ---------- Waitlist form (shared by hero + final CTA) ---------- */
-.wl-form {
-  position: relative; display: flex; gap: 10px; max-width: 540px; margin-top: 36px; padding: 7px;
+.wl-form { position: relative; display: grid; gap: 14px; max-width: 640px; margin-top: 36px; }
+.wl-row {
+  display: flex; align-items: center; gap: 6px; padding: 7px;
   border-radius: 999px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--line-strong);
   backdrop-filter: blur(16px); transition: border-color 0.3s, box-shadow 0.3s;
 }
-.wl-form:focus-within { border-color: var(--line-accent); box-shadow: 0 0 0 6px rgba(31, 227, 161, 0.08); }
-.wl-form input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; padding: 0 20px; font-size: 16px; }
-.wl-form input::placeholder { color: var(--muted-2); }
-.wl-form.big { margin-inline: auto; max-width: 580px; }
-.wl-msg { position: absolute; left: 22px; top: calc(100% + 12px); font-size: 13.5px; color: #ff9d8a; margin: 0; }
-.wl-form.is-error { animation: shake 0.45s; border-color: rgba(255, 157, 138, 0.5); }
+.wl-row:focus-within { border-color: var(--line-accent); box-shadow: 0 0 0 6px rgba(31, 227, 161, 0.08); }
+.wl-row input { flex: 1; min-width: 0; height: 46px; background: transparent; border: 0; outline: 0; padding: 0 18px; font-size: 16px; color: inherit; }
+.wl-row .wl-name { flex: 0.75; }
+.wl-row input::placeholder { color: var(--muted-2); }
+.wl-sep { flex: none; width: 1px; height: 26px; background: var(--line-strong); }
+.wl-row .btn { flex: none; }
+.wl-os { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-left: 18px; }
+.wl-os-label { color: var(--muted-2); font-size: 13.5px; margin-right: 4px; }
+.wl-os label { position: relative; display: inline-flex; cursor: pointer; }
+.wl-os input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.wl-os label span {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.03); color: var(--muted);
+  font-size: 14px; font-weight: 500; transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.wl-os label:hover span { color: var(--text, #eef4f1); border-color: var(--line-accent); }
+.wl-os input:checked + span { background: var(--accent, #1fe3a1); border-color: var(--accent, #1fe3a1); color: #04110c; font-weight: 600; }
+.wl-os input:focus-visible + span { outline: 2px solid var(--accent, #1fe3a1); outline-offset: 2px; }
+.hero .wl-form { max-width: 560px; }
+.wl-form.big { margin-inline: auto; max-width: 660px; }
+.cta .wl-os { justify-content: center; padding-left: 0; }
+.wl-msg { margin: 0 0 0 20px; font-size: 13.5px; color: #ff9d8a; }
+.wl-msg:empty { display: none; }
+.cta .wl-msg { margin-left: 0; text-align: center; }
+.wl-form.is-error { animation: shake 0.45s; }
+.wl-form.is-error .wl-row { border-color: rgba(255, 157, 138, 0.5); }
 .wl-form.is-error + .micro { opacity: 0; }
 @keyframes shake { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
 .wl-form.is-busy .btn { opacity: 0.7; pointer-events: none; }
@@ -309,10 +330,19 @@
   .site-header { --header-h: 64px; }
   .brand-word { height: 12px; }
   .hero { padding-top: calc(64px + 24px); }
-  .wl-form { flex-direction: column; border-radius: 26px; padding: 8px; }
-  .wl-form input { height: 52px; padding: 0 18px; border-radius: 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); }
-  .wl-form .btn { width: 100%; }
-  .wl-msg { position: static; margin: 4px 14px 8px; }
+  /* Phones: name, email, then the platform choice, then the button. */
+  .wl-form { gap: 10px; }
+  .wl-row { display: contents; }
+  .wl-row input, .wl-row .wl-name { flex: none; height: 52px; padding: 0 18px; border-radius: 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-strong); transition: border-color 0.2s, box-shadow 0.2s; }
+  .wl-row input:focus { border-color: var(--line-accent); box-shadow: 0 0 0 4px rgba(31, 227, 161, 0.08); }
+  .wl-row .wl-name { order: 1; }
+  .wl-row .wl-email { order: 2; }
+  .wl-os { order: 3; justify-content: center; padding-left: 0; margin: 4px 0; }
+  .wl-row .btn { order: 4; width: 100%; height: 54px; }
+  .wl-msg { order: 5; margin: 0 14px; text-align: center; }
+  .wl-sep { display: none; }
+  .wl-form.is-error .wl-row input { border-color: rgba(255, 157, 138, 0.5); }
+  .wl-os-label { width: 100%; text-align: center; margin: 0 0 2px; }
   .chip { line-height: 1.5; padding: 11px 16px; border-radius: 22px; }
   .float-card { transform: scale(0.84); }
   .fc-live { display: none; }

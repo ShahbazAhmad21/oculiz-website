@@ -37,12 +37,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/sections.css?v=2">
+<link rel="stylesheet" href="css/sections.css?v=5">
 <link rel="stylesheet" href="css/scenes.css">
-<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/guide.css?v=2">
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://oculiz.com/#org", "name": "Oculiz", "url": "https://oculiz.com/", "logo": "https://oculiz.com/assets/apple-touch-icon.png", "email": "hello@oculiz.com", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "hello@oculiz.com"}}, {"@type": "WebSite", "@id": "https://oculiz.com/#site", "url": "https://oculiz.com/", "name": "Oculiz", "inLanguage": "en", "publisher": {"@id": "https://oculiz.com/#org"}}, {"@type": "SoftwareApplication", "name": "Oculiz", "url": "https://oculiz.com/", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, macOS", "description": "A desktop AI assistant that works with every top AI model, talks back, guides you step by step, and can see your screen when you ask.", "publisher": {"@id": "https://oculiz.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Oculiz free?", "acceptedAnswer": {"@type": "Answer", "text": "Joining the waitlist is free. We'll share simple pricing before launch, and early members hear first."}}, {"@type": "Question", "name": "Which AI models can I use?", "acceptedAnswer": {"@type": "Answer", "text": "All the major ones: Claude, GPT, Gemini, Llama, Mistral, DeepSeek, Perplexity, Grok and hundreds more. Oculiz picks the best model for each job, so you just say what you need and get it done."}}, {"@type": "Question", "name": "Can Oculiz actually do things for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It's always one shortcut away, hears you, and sees your screen when you ask. Connect your apps and it can take a task from first click to finished, or guide you through it step by step."}}, {"@type": "Question", "name": "Is my data private?", "acceptedAnswer": {"@type": "Answer", "text": "Your account and conversations are stored on your own computer, and Oculiz only looks at your screen when you start a live session or ask it to, never in the background."}}, {"@type": "Question", "name": "Which computers does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "Windows and Mac. Press Ctrl + O on Windows or ⌘ + O on Mac to summon it."}}, {"@type": "Question", "name": "How does the waitlist work?", "acceptedAnswer": {"@type": "Answer", "text": "Add your email and you're on the list. We open Oculiz in small waves and email you as soon as it's your turn. We keep your email, when you joined and your approximate location (city and country), only to plan those waves."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://oculiz.com/#org", "name": "Oculiz", "url": "https://oculiz.com/", "logo": "https://oculiz.com/assets/apple-touch-icon.png", "email": "hello@oculiz.com", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "hello@oculiz.com"}}, {"@type": "WebSite", "@id": "https://oculiz.com/#site", "url": "https://oculiz.com/", "name": "Oculiz", "inLanguage": "en", "publisher": {"@id": "https://oculiz.com/#org"}}, {"@type": "SoftwareApplication", "name": "Oculiz", "url": "https://oculiz.com/", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, macOS", "description": "A desktop AI assistant that works with every top AI model, talks back, guides you step by step, and can see your screen when you ask.", "publisher": {"@id": "https://oculiz.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Oculiz free?", "acceptedAnswer": {"@type": "Answer", "text": "Joining the waitlist is free. We'll share simple pricing before launch, and early members hear first."}}, {"@type": "Question", "name": "Which AI models can I use?", "acceptedAnswer": {"@type": "Answer", "text": "All the major ones: Claude, GPT, Gemini, Llama, Mistral, DeepSeek, Perplexity, Grok and hundreds more. Oculiz picks the best model for each job, so you just say what you need and get it done."}}, {"@type": "Question", "name": "Can Oculiz actually do things for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It's always one shortcut away, hears you, and sees your screen when you ask. Connect your apps and it can take a task from first click to finished, or guide you through it step by step."}}, {"@type": "Question", "name": "Is my data private?", "acceptedAnswer": {"@type": "Answer", "text": "Your account and conversations are stored on your own computer, and Oculiz only looks at your screen when you start a live session or ask it to, never in the background."}}, {"@type": "Question", "name": "Which computers does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "Windows and Mac. Press Ctrl + O on Windows or ⌘ + O on Mac to summon it."}}, {"@type": "Question", "name": "How does the waitlist work?", "acceptedAnswer": {"@type": "Answer", "text": "Add your name and email, tell us whether you want Oculiz for Windows, Mac or both, and you're on the list. We open Oculiz in small waves and email you as soon as it's your turn. We keep your name, email, platform choice, when you joined and your approximate location (city and country), only to plan those waves."}}]}]}
 </script>
 </head>
 
@@ -120,9 +120,20 @@
         <div class="wl-slot reveal" style="--d:520ms" data-slot="hero">
           <form class="wl-form" data-wl novalidate>
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-            <label class="sr-only" for="email-hero">Email address</label>
-            <input id="email-hero" type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
-            <button class="btn btn-primary magnetic" type="submit"><span>Get early access</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+            <div class="wl-row">
+              <label class="sr-only" for="name-hero">Your name</label>
+              <input id="name-hero" class="wl-name" type="text" name="name" placeholder="Your name" autocomplete="name" maxlength="80" required>
+              <span class="wl-sep" aria-hidden="true"></span>
+              <label class="sr-only" for="email-hero">Email address</label>
+              <input id="email-hero" class="wl-email" type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
+              <button class="btn btn-primary magnetic" type="submit"><span>Get early access</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="wl-os" role="radiogroup" aria-labelledby="os-hero">
+              <span class="wl-os-label" id="os-hero">I want Oculiz for</span>
+              <label><input type="radio" name="os" value="windows"><span>Windows</span></label>
+              <label><input type="radio" name="os" value="mac"><span>Mac</span></label>
+              <label><input type="radio" name="os" value="both"><span>Both</span></label>
+            </div>
             <p class="wl-msg" role="status" aria-live="polite"></p>
           </form>
           <p class="micro">Free to join · No spam · For Windows and Mac</p>
@@ -499,11 +510,22 @@
       <div class="wl-slot reveal" style="--d:200ms" data-slot="cta">
         <form class="wl-form big" data-wl novalidate>
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-          <label class="sr-only" for="email-cta">Email address</label>
-          <input id="email-cta" type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
-          <button class="btn btn-primary magnetic" type="submit"><span>Join the waitlist</span><svg class="ico"><use href="#i-arrow"/></svg></button>
-          <p class="wl-msg" role="status" aria-live="polite"></p>
-        </form>
+            <div class="wl-row">
+              <label class="sr-only" for="name-cta">Your name</label>
+              <input id="name-cta" class="wl-name" type="text" name="name" placeholder="Your name" autocomplete="name" maxlength="80" required>
+              <span class="wl-sep" aria-hidden="true"></span>
+              <label class="sr-only" for="email-cta">Email address</label>
+              <input id="email-cta" class="wl-email" type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
+              <button class="btn btn-primary magnetic" type="submit"><span>Join the waitlist</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="wl-os" role="radiogroup" aria-labelledby="os-cta">
+              <span class="wl-os-label" id="os-cta">I want Oculiz for</span>
+              <label><input type="radio" name="os" value="windows"><span>Windows</span></label>
+              <label><input type="radio" name="os" value="mac"><span>Mac</span></label>
+              <label><input type="radio" name="os" value="both"><span>Both</span></label>
+            </div>
+            <p class="wl-msg" role="status" aria-live="polite"></p>
+          </form>
         <p class="micro">Free to join · No spam, ever</p>
       </div>
 
@@ -528,7 +550,7 @@
         <details><summary>Can Oculiz actually do things for me?<svg><use href="#i-chev"/></svg></summary><div class="ans"><p>Yes. It's always one shortcut away, hears you, and sees your screen when you ask. Connect your apps and it can take a task from first click to finished, or guide you through it step by step.</p></div></details>
         <details><summary>Is my data private?<svg><use href="#i-chev"/></svg></summary><div class="ans"><p>Your account and conversations are stored on your own computer, and Oculiz only looks at your screen when you start a live session or ask it to, never in the background.</p></div></details>
         <details><summary>Which computers does it run on?<svg><use href="#i-chev"/></svg></summary><div class="ans"><p>Windows and Mac. Press Ctrl + O on Windows or ⌘ + O on Mac to summon it.</p></div></details>
-        <details><summary>How does the waitlist work?<svg><use href="#i-chev"/></svg></summary><div class="ans"><p>Add your email and you're on the list. We open Oculiz in small waves and email you as soon as it's your turn. We keep your email, when you joined and your approximate location (city and country), only to plan those waves.</p></div></details>
+        <details><summary>How does the waitlist work?<svg><use href="#i-chev"/></svg></summary><div class="ans"><p>Add your name and email, tell us whether you want Oculiz for Windows, Mac or both, and you're on the list. We open Oculiz in small waves and email you as soon as it's your turn. We keep your name, email, platform choice, when you joined and your approximate location (city and country), only to plan those waves.</p></div></details>
       </div>
     </div>
   </section>
@@ -558,6 +580,6 @@
 <script src="js/config.js?v=2"></script>
 <script src="js/fx.js" defer></script>
 <script src="js/demo.js" defer></script>
-<script src="js/waitlist.js?v=3" defer></script>
+<script src="js/waitlist.js?v=4" defer></script>
 </body>
 </html>

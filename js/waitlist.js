@@ -1,10 +1,9 @@
 /* ==========================================================================
    Oculiz site: waitlist signup
    A plain email signup. Where the emails go is set in js/config.js:
-     - waitlistEndpoint set: each sign-up is added as a row to the Oculiz
-       waitlist Google Sheet (via its Apps Script web app; see
-       site-backend/waitlist.gs), with time, approximate location, platform
-       and device.
+     - waitlistEndpoint set: each sign-up goes to Oculiz's own server, which
+       keeps it and adds it to the team's waitlist sheet (time, approximate
+       location from the connection, platform and device).
      - opened from your own computer (file:// or localhost) with no endpoint:
        preview mode, the email is only kept in this browser.
      - otherwise: a pre-filled email to fallbackEmail opens, so nothing is lost.
@@ -91,32 +90,20 @@
     return browser ? `${os} · ${browser}` : os;
   })();
 
-  // Approximate location (city, region, country) from the visitor's
-  // connection, looked up when they join; time zone as a fallback.
-  async function locate() {
-    const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
-    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
-    const timer = ctl ? setTimeout(() => ctl.abort(), 2500) : 0;
-    try {
-      const r = await fetch('https://get.geojs.io/v1/ip/geo.json', { signal: ctl ? ctl.signal : undefined, cache: 'no-store' });
-      const g = await r.json();
-      return { city: g.city || '', region: g.region || '', country: g.country || '', timezone: g.timezone || tz };
-    } catch (e) {
-      return { city: '', region: '', country: '', timezone: tz };
-    } finally {
-      clearTimeout(timer);
-    }
+  // The visitor's time zone (their approximate location is worked out by
+  // Oculiz's server from the connection; the page calls no other service).
+  function timeZone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; }
   }
 
   async function submitEmail(email, source, honeypot) {
     if (MODE === 'remote') {
       const payload = {
         email, source, website: honeypot || '',
-        location: await locate(), platform: PLATFORM, device: DEVICE,
+        location: { timezone: timeZone() }, platform: PLATFORM, device: DEVICE,
         referrer: REFERRER, campaign: CAMPAIGN,
       };
-      // text/plain keeps this a "simple" request (no CORS preflight), which
-      // Google's Apps Script web apps require.
+      // text/plain keeps this a "simple" request (no CORS preflight).
       const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       let data = null;
       try { data = await res.json(); } catch (e) { /* not JSON */ }

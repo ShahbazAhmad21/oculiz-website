@@ -97,7 +97,7 @@
   }
 
   /* ---------- Name and platform ---------- */
-  const OS_LABEL = { windows: 'Windows', mac: 'Mac', both: 'Windows and Mac' };
+  const OS_LABEL = { windows: 'Windows', mac: 'Mac' };
   function cleanName(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
   function nameProblem(name) {
     if (!name) return 'Tell us your name so we know who to invite.';
@@ -160,7 +160,7 @@
       if (np) { showError(form, np); nameInput.focus(); return; }
       const problem = validate(email);
       if (problem) { showError(form, problem); input.focus(); return; }
-      if (!os) { showError(form, 'Choose Windows, Mac or Both.'); const r = $('input[name="os"]', form); if (r) r.focus(); return; }
+      if (!os) { showError(form, 'Choose Windows or Mac.');const r = $('input[name="os"]', form); if (r) r.focus(); return; }
       form.classList.remove('is-error'); $('.wl-msg', form).textContent = '';
 
       if (MODE === 'mailto') {

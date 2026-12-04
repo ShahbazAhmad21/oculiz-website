@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://oculiz-server.oculiz-server.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://oculiz-server.oculiz-server.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
-<title>Oculiz just gets it. A desktop companion for Windows and Mac</title>
+<title>Oculiz just gets it</title>
 <meta name="description" content="Oculiz sits beside your cursor. Ask about “this” and it knows what you mean: it answers, shows you how, or does it for you. Join the early-access waitlist for Windows or Mac.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oculiz.com/">
@@ -35,7 +35,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=11">
+<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="stylesheet" href="css/motion.css?v=1">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -67,7 +68,6 @@
     </a>
     <nav class="links" aria-label="Primary">
       <a href="#help">What it does</a>
-      <a href="#film">Film</a>
       <a href="#privacy">Privacy</a>
       <a href="#models">Models</a>
       <a href="#questions">Questions</a>
@@ -84,7 +84,7 @@
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="status"><i></i>Early access, opening in small waves</p>
-      <h1>Oculiz<br>just gets it.</h1>
+      <h1><span class="ln"><span>Oculiz</span></span> <span class="ln"><span>just gets it.</span></span></h1>
       <p class="sub">It sits beside your cursor. Ask about <q class="said">this</q> and it knows what you mean, then answers, shows you how, or does it for you.</p>
 
       <div class="wl-slot" data-slot="hero">
@@ -151,8 +151,20 @@
   <div class="wrap">
     <div class="instead">
       <p class="instead-k">With Oculiz</p>
-      <p class="instead-line">Hold <kbd>Ctrl</kbd><kbd>O</kbd> and say it, <q class="said">Why does March look wrong?</q></p>
-      <p class="instead-sub">No screenshot to take, no tab to find, nothing to explain. On a Mac it’s <kbd>Control</kbd><kbd>O</kbd>. Or say “Hey Oculiz”, or tap <kbd>Ctrl</kbd> twice and type.</p>
+      <p class="instead-line">Hold two keys and say it. <q class="said">Why does March look wrong?</q></p>
+      <div class="keys">
+        <div class="keyset">
+          <p>On Windows</p>
+          <div class="combo" role="img" aria-label="Ctrl and O"><kbd class="cap wide">Ctrl</kbd><span>+</span><kbd class="cap">O</kbd></div>
+          <small>Or tap Ctrl twice and type.</small>
+        </div>
+        <div class="keyset">
+          <p>On Mac</p>
+          <div class="combo" role="img" aria-label="Control and O"><kbd class="cap wide"><i>⌃</i>control</kbd><span>+</span><kbd class="cap">O</kbd></div>
+          <small>Or tap Control twice and type.</small>
+        </div>
+      </div>
+      <p class="instead-sub">No screenshot to take, no tab to find, nothing to explain. On either one, you can also just say “Hey Oculiz”.</p>
     </div>
   </div>
 </section>
@@ -242,21 +254,6 @@
       <div><dt>It’s straight with you.</dt><dd>Every answer names the model that wrote it. If the one you picked is busy and another steps in, it tells you that too.</dd></div>
     </dl>
     <p class="fine">AI can still be wrong. Check anything that matters.</p>
-  </div>
-</section>
-
-<!-- ================================================================ FILM -->
-<section class="film" id="film">
-  <div class="wrap">
-    <header class="head center"><h2>One minute with Oculiz.</h2></header>
-    <div class="cinema" id="cinema">
-      <video id="filmVideo" preload="none" playsinline poster="assets/film-poster.jpg" width="1280" height="720">
-        <source src="assets/oculiz-film.mp4" type="video/mp4">
-        Your browser can’t play this video.
-      </video>
-      <button type="button" class="play" id="filmPlay" aria-label="Play the film, about one minute, with sound"><svg><use href="#i-play"/></svg><span>Play, with sound</span></button>
-    </div>
-    <p class="fine center">The screens in the film are illustrations.</p>
   </div>
 </section>
 
@@ -369,7 +366,7 @@
     <div>
       <details><summary>Can I use it today?</summary><p>Not yet. Oculiz is in development and opens in small waves. Join the waitlist and we’ll email you when it’s your turn.</p></details>
       <details><summary>What does it cost?</summary><p>Joining the waitlist is free. We’ll share pricing before launch, and people on the list hear first.</p></details>
-      <details><summary>Which computers does it run on?</summary><p>Windows and Mac. Hold Ctrl + O on Windows, or Control + O on a Mac, to talk to it.</p></details>
+      <details><summary>Which computers does it run on?</summary><p>Windows and Mac. To talk to it, hold Ctrl + O on Windows or Control + O on a Mac. To type, tap Ctrl (Control on a Mac) twice.</p></details>
       <details><summary>Is it watching my screen all the time?</summary><p>No. It looks when your question is about what’s on screen, when you say yes to it looking, or while you’re using it to help you present. Never in the background.</p></details>
       <details><summary>Can it do things without asking me?</summary><p>It asks before it sends, submits, pays or deletes, and it never types your passwords or card numbers.</p></details>
       <details><summary>What happens to the details I give here?</summary><p>We keep your name, email, Windows or Mac, when you joined, your approximate location (city and country), your device and browser, and the link that brought you. We use it to plan early access and to email you about Oculiz. Ask us any time and we’ll remove it. See the <a href="/privacy">privacy policy</a>.</p></details>
@@ -399,8 +396,9 @@
 </footer>
 
 <script src="js/config.js?v=2"></script>
-<script src="js/stage.js?v=10" defer></script>
-<script src="js/site.js?v=10" defer></script>
+<script src="js/stage.js?v=11" defer></script>
+<script src="js/site.js?v=11" defer></script>
+<script src="js/motion.js?v=1" defer></script>
 <script src="js/waitlist.js?v=5" defer></script>
 </body>
 </html>

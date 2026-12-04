@@ -112,36 +112,40 @@
     GPT: 'Hi Jordan, thanks for keeping us posted. We’re launching on the 14th, so a revised date by Thursday would really help.',
   };
   const swap = $('#swap'), picks = $$('.pick button');
+  // one highlight that glides to whichever model is picked
+  const rail = $('.pick');
+  let glide = null;
+  const slide = () => {
+    const on = picks.find((x) => x.getAttribute('aria-selected') === 'true');
+    if (!glide || !on) return;
+    glide.style.width = on.offsetWidth + 'px'; glide.style.height = on.offsetHeight + 'px';
+    glide.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
+  };
+  if (rail && picks.length) {
+    glide = document.createElement('span');
+    glide.className = 'glide'; glide.setAttribute('aria-hidden', 'true');
+    rail.prepend(glide); rail.classList.add('gliding');
+    slide();
+    addEventListener('resize', slide, { passive: true });
+    if (document.fonts) document.fonts.ready.then(slide);
+  }
   picks.forEach((b) => b.addEventListener('click', () => {
     picks.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-    swap.classList.remove('in'); void swap.offsetWidth; swap.classList.add('in');
+    slide();
     $('em', swap).textContent = b.dataset.m;
-    $('span', swap).textContent = REPLIES[b.dataset.m];
+    const line = $('span', swap);
+    line.textContent = '';
+    // the new reply writes itself, word by word
+    REPLIES[b.dataset.m].split(' ').forEach((word, i) => {
+      const w = document.createElement('span');
+      w.className = still ? '' : 'word-in'; w.style.setProperty('--i', i); w.textContent = word;
+      line.append(w, ' ');
+    });
   }));
 
-  /* ---------- the film plays only when asked ---------- */
-  const video = $('#filmVideo'), play = $('#filmPlay');
-  if (video && play) {
-    play.addEventListener('click', () => {
-      video.controls = true; play.hidden = true;
-      const p = video.play();
-      if (p && p.catch) p.catch(() => { play.hidden = false; });
-    });
-    video.addEventListener('ended', () => { play.hidden = false; video.controls = false; video.load(); });
-  }
-
-  /* ---------- header, phone button, gentle entrances ---------- */
+  /* ---------- header ---------- */
   const bar = $('#top-bar');
   const onScroll = () => bar.classList.toggle('solid', scrollY > 12);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  if (!still && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    $$('.head, .duo article, .traits > div, .rule, .promises li, .rosters > div, .app, .cinema, .instead').forEach((el) => {
-      el.classList.add('rise'); io.observe(el);
-    });
-  }
 })();

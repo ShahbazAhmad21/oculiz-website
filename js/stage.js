@@ -199,7 +199,11 @@
       this.ringed = '';
       this.el.classList.remove('dimmed');
       this.$('.st-bar span').textContent = scene.title;
-      this.$('.st-body').innerHTML = scene.win();
+      const body = this.$('.st-body');
+      body.classList.remove('fresh');
+      body.innerHTML = scene.win();
+      void body.offsetWidth; // so the new picture assembles again
+      body.classList.add('fresh');
       for (const [q, cls] of [['.oc-eye', 'oc-eye'], ['.oc-ring', 'oc-ring'], ['.oc-card', 'oc-card'], ['.oc-bubble', 'oc-bubble']]) this.$(q).className = cls;
       this.$('.oc-you').textContent = ''; this.$('.oc-say').textContent = ''; this.$('.oc-pills').innerHTML = ''; this.$('.oc-card').innerHTML = '';
       const b = this.$('.oc-buddy'); b.style.transform = '';

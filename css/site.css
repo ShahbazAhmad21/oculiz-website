@@ -234,7 +234,6 @@ kbd { display: inline-block; min-width: 1.9em; padding: 0.04em 0.45em 0.1em; mar
 .instead-k { font-size: 14px; color: var(--mint); margin-bottom: 18px; }
 .instead-line { font-size: clamp(28px, 4.2vw, 56px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.16; }
 .instead-line .said { font-weight: 400; font-style: italic; color: var(--mint); }
-.instead-line kbd { font-size: 0.5em; vertical-align: 0.28em; }
 .instead-sub { margin-top: 22px; color: var(--muted); max-width: 40em; }
 
 /* ------------------------------------------------------------------ six kinds of help */
@@ -270,15 +269,6 @@ kbd { display: inline-block; min-width: 1.9em; padding: 0.04em 0.45em 0.1em; mar
 .traits dt { font-size: clamp(28px, 3.4vw, 46px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
 .traits dd { font-size: clamp(17px, 1.5vw, 20px); color: var(--paper-muted); max-width: 28em; }
 
-/* ------------------------------------------------------------------ film */
-.film { padding: var(--space) 0; }
-.cinema { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; }
-.cinema video { width: 100%; height: 100%; object-fit: cover; }
-.play { position: absolute; left: clamp(14px, 3vw, 32px); bottom: clamp(14px, 3vw, 32px); display: inline-flex; align-items: center; gap: 12px; padding: 8px 22px 8px 8px; border: 0; border-radius: 999px; background: var(--text); color: var(--ink); font-weight: 600; transition: transform 0.25s var(--ease); }
-.play:hover { transform: scale(1.04); }
-.play[hidden] { display: none; }
-.play svg { width: 40px; height: 40px; padding: 11px; border-radius: 50%; background: var(--ink); fill: var(--mint); }
-
 /* ------------------------------------------------------------------ privacy */
 .privacy { padding: var(--space) 0; background: #0a1f19; }
 .privacy .lead, .privacy .fine { color: #a9bdb5; }
@@ -307,7 +297,6 @@ kbd { display: inline-block; min-width: 1.9em; padding: 0.04em 0.45em 0.1em; mar
 .thread .u { align-self: flex-end; background: var(--paper); color: var(--paper-text); font-family: var(--serif); font-size: 20px; border-bottom-right-radius: 5px; }
 .thread .a { align-self: flex-start; background: var(--ink-3); font-family: var(--ui); font-size: 16px; border-bottom-left-radius: 5px; }
 .thread .a em { display: block; font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--mint); margin-bottom: 4px; }
-.thread .live.in { animation: arrive 0.5s var(--ease); }
 .thread .thread-note { align-self: flex-start; max-width: none; padding: 4px 2px 0; font-size: 13.5px; color: var(--muted); }
 .rosters { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); margin-top: clamp(48px, 6vw, 72px); }
 .rosters h3 { font-size: 24px; padding-top: 22px; border-top: 1px solid var(--paper-line); margin-bottom: 12px; }
@@ -408,8 +397,6 @@ kbd { display: inline-block; min-width: 1.9em; padding: 0.04em 0.45em 0.1em; mar
   .pick button small { font-size: 11.5px; }
   .thread p { max-width: 94%; }
   .thought blockquote { font-size: 21px; }
-  .play { padding: 6px; }
-  .play span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

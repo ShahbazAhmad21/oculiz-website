@@ -99,7 +99,7 @@
 .combo { display: flex; align-items: center; gap: 12px; color: var(--muted); }
 .combo .cap { display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 68px; min-width: 68px; margin: 0; padding: 0 16px 12px; font: 500 19px/1 var(--sans); color: var(--text); opacity: 1; vertical-align: baseline; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; background: linear-gradient(#222a27, #151b19); box-shadow: 0 5px 0 #050706, 0 12px 22px -8px rgba(0, 0, 0, 0.8); }
 .combo .cap.wide { min-width: 132px; justify-content: space-between; }
-.combo .cap i { font-style: normal; align-self: flex-start; padding-top: 11px; color: var(--muted); font-size: 16px; }
+.combo .cap i { font-style: normal; align-self: flex-start; padding-top: 12px; color: var(--text); font-size: 28px; font-weight: 600; }
 .keyset small { display: block; margin-top: 22px; font-size: 14.5px; color: var(--muted); }
 .instead.in .cap { animation: press 4.2s 0.9s var(--ease) infinite; }
 .instead.in .cap:last-child { animation-delay: 1.02s; }

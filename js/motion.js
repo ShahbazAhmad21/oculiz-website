@@ -77,29 +77,33 @@
 
   if (!mouse) return;
 
-  /* ---------- the companion keeps beside your cursor ---------- */
-  const buddy = document.createElement('div');
-  buddy.className = 'buddy';
-  buddy.setAttribute('aria-hidden', 'true');
-  buddy.innerHTML = '<img src="assets/logo-ring.webp" alt="">';
-  document.body.appendChild(buddy);
+  /* ---------- a soft emerald light follows the pointer ---------- */
+  const glow = document.createElement('div');
+  glow.className = 'glow';
+  glow.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(glow);
+  const grid = $('#heroGrid');
   let tx = 0, ty = 0, x = 0, y = 0, running = false, started = false;
   const follow = () => {
-    x += (tx - x) * 0.14; y += (ty - y) * 0.14;
-    buddy.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+    x += (tx - x) * 0.2; y += (ty - y) * 0.2;
+    glow.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+    if (grid && scrollY < innerHeight * 1.2) {
+      const r = grid.getBoundingClientRect();
+      grid.style.setProperty('--gx', (x - r.left).toFixed(0) + 'px');
+      grid.style.setProperty('--gy', (y - r.top).toFixed(0) + 'px');
+    }
     if (Math.abs(tx - x) + Math.abs(ty - y) > 0.3) requestAnimationFrame(follow); else running = false;
   };
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    tx = e.clientX + 16; ty = e.clientY + 18;
+    tx = e.clientX; ty = e.clientY;
     if (!started) { x = tx; y = ty; started = true; }
     const over = e.target instanceof Element ? e.target : document.body;
-    // it steps out of the way while you type, and over the demos, which have their own
-    buddy.classList.toggle('on', !over.closest('input, textarea, .stage'));
-    buddy.classList.toggle('near', !!over.closest('a, button, summary, label'));
+    glow.classList.add('on');
+    glow.classList.toggle('near', !!over.closest('a, button, summary, label'));
     if (!running) { running = true; requestAnimationFrame(follow); }
   }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => buddy.classList.remove('on'));
+  document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('on'));
 
   /* ---------- the main button leans toward you ---------- */
   $$('.btn-mint').forEach((b) => {

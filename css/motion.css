@@ -9,6 +9,7 @@
 .ln > span { display: block; }
 .js .hero h1 .ln > span { animation: line-up 1.15s var(--ease) both; }
 .js .hero h1 .ln:nth-child(2) > span { animation-delay: 0.1s; }
+.js .hero h1 .ln:nth-child(3) > span { animation-delay: 0.19s; }
 .js .hero .status { animation: soft-up 0.8s var(--ease) both; }
 .js .hero .sub { animation: soft-up 0.9s 0.28s var(--ease) both; }
 .js .hero .wl-slot { animation: soft-up 0.9s 0.38s var(--ease) both; }
@@ -35,13 +36,28 @@
 /* ------------------------------------------------------------------ sheets that open to full width */
 .sheet { clip-path: inset(0 calc(var(--s, 0) * 3.4vw) round calc(var(--s, 0) * 44px)); }
 
-/* ------------------------------------------------------------------ the companion beside your cursor */
-.buddy { position: fixed; left: 0; top: 0; z-index: 70; width: 26px; pointer-events: none; opacity: 0; transition: opacity 0.35s; will-change: transform; }
-.buddy.on { opacity: 1; }
-.buddy::before { content: ""; position: absolute; left: -4px; top: -4px; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 0 12px rgba(31, 227, 161, 0.35); transition: transform 0.45s var(--ease); }
-.buddy img { position: relative; width: 100%; filter: drop-shadow(0 0 5px rgba(31, 227, 161, 0.85)); transition: transform 0.45s var(--ease); animation: turn 14s linear infinite; }
-.buddy.near::before { transform: scale(1.35); }
-.buddy.near img { transform: scale(1.35); }
+/* ------------------------------------------------------------------ light on the ring, light on the grid */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ringfx i { animation: spin-light 11s linear infinite, glimmer 5.5s ease-in-out infinite; }
+@keyframes spin-light { to { --spin: 360deg; } }
+@keyframes glimmer { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.5; } }
+
+/* sparks that travel along the grid lines (which sit every 64px from the middle) */
+.hero-grid i { position: absolute; top: 0; left: calc(50% - 32px); width: 1px; height: 150px; opacity: 0; background: linear-gradient(transparent, var(--mint), transparent); box-shadow: 0 0 10px rgba(31, 227, 161, 0.6); animation: fall 7s linear infinite; }
+.hero-grid i:nth-child(1) { left: calc(50% - 32px - 576px); animation-delay: 0.6s; }
+.hero-grid i:nth-child(2) { left: calc(50% - 32px - 128px); animation-delay: 3.4s; animation-duration: 9s; }
+.hero-grid i:nth-child(3) { left: calc(50% - 32px + 320px); animation-delay: 1.9s; animation-duration: 8s; }
+.hero-grid i:nth-child(4) { left: calc(50% - 32px + 576px); animation-delay: 5s; }
+.hero-grid i:nth-child(5), .hero-grid i:nth-child(6) { left: 0; width: 190px; height: 1px; background: linear-gradient(90deg, transparent, var(--mint), transparent); animation: run 10s linear infinite; }
+.hero-grid i:nth-child(5) { top: 128px; animation-delay: 2.5s; }
+.hero-grid i:nth-child(6) { top: 704px; animation-delay: 6.5s; }
+@keyframes fall { 0% { translate: 0 -150px; opacity: 0; } 8% { opacity: 0.85; } 52% { opacity: 0.85; } 62%, 100% { translate: 0 950px; opacity: 0; } }
+@keyframes run { 0% { translate: -190px 0; opacity: 0; } 8% { opacity: 0.7; } 52% { opacity: 0.7; } 62%, 100% { translate: 100vw 0; opacity: 0; } }
+
+/* ------------------------------------------------------------------ a soft emerald light where the pointer is */
+.glow { position: fixed; left: -180px; top: -180px; z-index: 70; width: 360px; height: 360px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, rgba(31, 227, 161, 0.2), rgba(31, 227, 161, 0.08) 40%, transparent); transition: opacity 0.45s, scale 0.45s var(--ease); will-change: translate; }
+.glow.on { opacity: 1; }
+.glow.near { scale: 0.62; }
 
 /* ------------------------------------------------------------------ controls */
 .btn { transform: translate(var(--mx, 0px), var(--my, 0px)); }
@@ -144,6 +160,17 @@
   .keyset { padding: 20px; }
   .combo .cap { height: 60px; min-width: 60px; }
   .combo .cap.wide { min-width: 120px; }
+}
+
+/* fields stay solid, so the grid never runs through what you type */
+.wl-fields input { background: rgba(17, 22, 20, 0.94); }
+.wl-fields input:focus { background: #151b19; }
+.seg { background: rgba(13, 17, 16, 0.94); }
+
+/* touch screens have no pointer to light the grid, and less room for it */
+@media (hover: none), (max-width: 640px) {
+  .hero-grid::after { display: none; }
+  .hero-grid::before { --g: rgba(31, 227, 161, 0.1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

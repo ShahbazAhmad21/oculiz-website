@@ -50,6 +50,8 @@ svg.ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-wi
 h1, h2 { font-weight: 600; letter-spacing: -0.042em; text-wrap: balance; }
 h1 { font-size: clamp(52px, 6.1vw, 90px); line-height: 0.98; }
 h2 { font-size: clamp(38px, 5.4vw, 76px); line-height: 1.02; }
+/* three lines, so keep it within short laptop screens too */
+@media (min-width: 1101px) { .hero h1 { font-size: clamp(54px, min(5.9vw, 10.4vh), 92px); } }
 h3 { font-weight: 600; letter-spacing: -0.022em; line-height: 1.2; }
 p { text-wrap: pretty; }
 .said, .quote { font-family: var(--serif); font-weight: 400; letter-spacing: -0.005em; }
@@ -79,7 +81,17 @@ kbd { display: inline-block; min-width: 1.9em; padding: 0.04em 0.45em 0.1em; mar
 
 /* ------------------------------------------------------------------ hero */
 .hero { position: relative; overflow: hidden; min-height: min(100svh, 920px); display: flex; align-items: center; padding: 104px 0 64px; }
-.hero-ring { position: absolute; width: min(1100px, 82vw); right: -22vw; top: 50%; transform: translateY(-52%); opacity: 0.13; pointer-events: none; user-select: none; }
+.hero-ring { position: absolute; width: min(1100px, 82vw); aspect-ratio: 1100 / 1062; right: -22vw; top: 50%; transform: translateY(-52%); pointer-events: none; user-select: none; }
+
+/* the logo's ring, with an emerald light passing over it */
+.ringfx img { width: 100%; height: 100%; opacity: 0.14; }
+.ringfx i { position: absolute; inset: 0; opacity: 0.34; background: conic-gradient(from var(--spin), transparent 0 6%, rgba(31, 227, 161, 0.95) 21%, transparent 38% 54%, rgba(31, 227, 161, 0.7) 68%, transparent 84%); -webkit-mask: url("../assets/logo-ring-hero.webp") center / contain no-repeat; mask: url("../assets/logo-ring-hero.webp") center / contain no-repeat; }
+
+/* emerald grid behind the first screen; it brightens around the pointer */
+.hero-grid { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(58% 58% at 68% 46%, rgba(31, 227, 161, 0.14), transparent 70%), radial-gradient(42% 46% at 8% 92%, rgba(31, 227, 161, 0.09), transparent 70%); }
+.hero-grid::before, .hero-grid::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(to right, var(--g) 1px, transparent 1px), linear-gradient(to bottom, var(--g) 1px, transparent 1px); background-size: 64px 64px; background-position: 50% 0; }
+.hero-grid::before { --g: rgba(31, 227, 161, 0.15); -webkit-mask: radial-gradient(105% 92% at 58% 42%, #000 12%, transparent 76%); mask: radial-gradient(105% 92% at 58% 42%, #000 12%, transparent 76%); }
+.hero-grid::after { --g: rgba(31, 227, 161, 0.62); -webkit-mask: radial-gradient(240px 240px at var(--gx, 70%) var(--gy, 34%), #000, transparent); mask: radial-gradient(240px 240px at var(--gx, 70%) var(--gy, 34%), #000, transparent); }
 .hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr); gap: clamp(32px, 4.5vw, 72px); align-items: center; }
 .status { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--muted); margin-bottom: 22px; }
 .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(31, 227, 161, 0.14); }
@@ -307,7 +319,7 @@ kbd { display: inline-block; min-width: 1.9em; padding: 0.04em 0.45em 0.1em; mar
 
 /* ------------------------------------------------------------------ join */
 .join { position: relative; overflow: hidden; padding: calc(var(--space) * 1.1) 0; text-align: center; }
-.join-ring { position: absolute; left: 50%; top: 50%; width: min(1000px, 130vw); max-width: none; transform: translate(-50%, -50%); opacity: 0.15; pointer-events: none; }
+.join-ring { position: absolute; left: 50%; top: 50%; width: min(1000px, 130vw); aspect-ratio: 1100 / 1062; transform: translate(-50%, -50%); pointer-events: none; }
 .join-in { position: relative; }
 .join .lead { margin: 24px auto 36px; }
 .join .wl-slot { margin: 0 auto; text-align: left; }
